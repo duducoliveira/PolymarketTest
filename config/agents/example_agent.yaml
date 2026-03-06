@@ -1,0 +1,30 @@
+# =============================================================================
+# Configuration for: ExampleAgent
+# File name (without .yaml) = agent name = Python module in agents/
+# =============================================================================
+
+# Set to false to disable this agent without deleting the file
+enabled: false
+
+# When true, the agent logs what it WOULD do but never sends real orders.
+# Use this while developing or testing a new strategy.
+dry_run: true
+
+# Python module and class to load (optional — defaults to agents.<name> / CamelCase)
+# module: agents.example_agent
+# class: ExampleAgent
+
+# How many seconds to wait between each run_cycle() call
+interval_seconds: 60
+
+# ------------------------------------------------------------------
+# Agent-specific parameters (read inside ExampleAgent.__init__)
+# ------------------------------------------------------------------
+
+# Token ID to monitor — this is the YES token ID of a Polymarket market.
+# Find it on the market's page URL or via the API: GET /markets
+token_id: "YOUR_TOKEN_ID_HERE"
+
+# Only act when the mid-price is within this range (0.0 – 1.0)
+min_price: 0.10
+max_price: 0.90

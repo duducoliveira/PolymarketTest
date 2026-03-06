@@ -1,0 +1,37 @@
+# =============================================================================
+# DualArbAgent — compra YES + NO quando a soma dos midpoints < threshold
+# =============================================================================
+
+enabled: true
+
+# true = apenas loga intenções, não envia ordens reais
+dry_run: true
+
+# Intervalo entre varreduras de mercados (segundos)
+# 300s = a cada 5 minutos. Oportunidades são raras; não há necessidade de varrer em alta frequência.
+interval_seconds: 300
+
+# ------------------------------------------------------------------
+# Parâmetros da estratégia
+# ------------------------------------------------------------------
+
+# Soma máxima (YES_mid + NO_mid) para considerar o mercado como arb
+# 0.98 → edge mínimo de 2% sobre o custo de $1,00 garantido na resolução
+threshold: 0.98
+
+# USDC investido em CADA ponta (YES e NO separadamente)
+# Custo total por arb = 2 × order_size_usdc × (YES_mid + NO_mid)
+# Exemplo: 50 USDC por ponta → até 100 USDC comprometidos por mercado
+order_size_usdc: 50.0
+
+# Número máximo de mercados em arb simultaneamente
+# Cada slot consome ~2 × order_size_usdc de capital
+max_active_arbs: 5
+
+# Quantas páginas de mercados varrer por ciclo
+# Cada página retorna ~100 mercados. 10 páginas = até 1000 mercados por ciclo.
+scan_page_limit: 10
+
+# Midpoint mínimo aceitável (em fração de 1,00) para considerar que existe liquidez
+# 0.01 equivale a 1 centavo — filtra tokens sem ordens no book
+min_liquidity_usdc: 1.0

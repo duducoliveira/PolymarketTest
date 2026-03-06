@@ -1,0 +1,27 @@
+# =============================================================================
+# Global bot configuration
+# =============================================================================
+# Credentials can also be set via environment variables (recommended for prod):
+#   POLYMARKET_PRIVATE_KEY
+#   POLYMARKET_API_KEY
+#   POLYMARKET_API_SECRET
+#   POLYMARKET_API_PASSPHRASE
+#
+# Environment variables always override what's written here.
+# =============================================================================
+
+polymarket:
+  # Your Ethereum wallet private key (used to sign orders on Polygon)
+  private_key: ""
+
+  # Polymarket CLOB API credentials
+  # Get these at: https://polymarket.com (API section of your account)
+  api_key: ""
+  api_secret: ""
+  api_passphrase: ""
+
+  # API endpoint — leave default unless using a staging environment
+  host: "https://clob.polymarket.com"
+
+# Logging level: DEBUG | INFO | WARNING | ERROR
+log_level: "INFO"
